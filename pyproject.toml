@@ -1,0 +1,53 @@
+[project]
+name = "llm-chat-mcp"
+version = "0.1.0"
+description = "A minimal MCP chatbot gateway for configured LLM providers."
+authors = [
+  { name = "Lanzhijiang" },
+]
+dependencies = [
+  "fastmcp>=3.2,<4",
+  "google-genai>=1.75,<2",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.10,<3",
+  "python-dotenv>=1.1,<2",
+]
+requires-python = ">=3.13,<3.14"
+readme = "README.md"
+license = { text = "MIT" }
+
+[project.scripts]
+llm-chat-mcp = "llm_chat_mcp.__main__:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.2,<2",
+  "ruff>=0.14,<1",
+  "pyright>=1.1,<2",
+]
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.scripts]
+serve = "python -m llm_chat_mcp"
+test = "pytest"
+lint = "ruff check ."
+typecheck = "pyright"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "basic"
+include = ["src", "tests"]

@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.pdm-python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+dist/
+build/
+logs/
+*.log
+*.sqlite
+*.sqlite3

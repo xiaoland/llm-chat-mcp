@@ -1,0 +1,16 @@
+[server]
+default_timeout_seconds = 120
+default_max_output_tokens = 4096
+
+[providers.gemini]
+enabled = true
+dialect = "gemini_generate_content"
+base_url = "https://generativelanguage.googleapis.com"
+api_key_env = "GEMINI_API_KEY"
+timeout_seconds = 120
+
+[[providers.gemini.models]]
+id = "gemini-flash"
+provider_model = "gemini-3-flash-preview"
+max_output_tokens = 8192
+variants = []
